@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Days</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --navy-deep: #08142f;
+      --navy-mid: #122e60;
+      --navy-light: #244d88;
+      --sticker-outline: #7c7e84;
+      --sticker-border-white: #ffffff;
+      --sticker-blue: #8ec5ff;
+      --sticker-cream: #f8dfb2;
+      --sticker-cloud: #cce2ec;
+      --sticker-card-face: #e2e3e6;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at 18% 12%, rgba(92, 152, 232, 0.24), transparent 44%),
+                  radial-gradient(circle at 84% 82%, rgba(248, 223, 178, 0.14), transparent 46%),
+                  linear-gradient(155deg, var(--navy-deep) 0%, var(--navy-mid) 52%, var(--navy-light) 100%);
+      color: #f4f7fc;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .relative {
+      position: relative;
+    }
+
+    .fixed {
+      position: fixed;
+    }
+
+    .inset-0 {
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    .z-10 {
+      z-index: 10;
+    }
+
+    .z-30 {
+      z-index: 30;
+    }
+
+    .max-w-4xl {
+      max-width: 56rem;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .max-w-3xl {
+      max-width: 48rem;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .max-w-md {
+      max-width: 28rem;
+      width: 100%;
+    }
+
+    .max-w-2xl {
+      max-width: 42rem;
+      width: 100%;
+    }
+
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pt-8 { padding-top: 2rem; }
+    .pt-10 { padding-top: 2.5rem; }
+    .pb-16 { padding-bottom: 4rem; }
+    .pb-20 { padding-bottom: 5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-7 > * + * { margin-top: 1.75rem; }
+
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .text-white { color: #ffffff; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .leading-relaxed { line-height: 1.625; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .w-5 { width: 1.25rem; }
+    .h-5 { height: 1.25rem; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .h-12 { height: 3rem; }
+    .w-16 { width: 4rem; }
+    .h-16 { height: 4rem; }
+
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .grid {
+      display: grid;
+    }
+
+    .grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .corner-ring {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .corner-ring-top-left {
+      width: 240px;
+      height: 240px;
+      top: -85px;
+      left: -85px;
+      border: 1.5px solid rgba(186, 214, 250, 0.18);
+      box-shadow: inset 0 0 40px rgba(142, 197, 255, 0.08);
+    }
+
+    .corner-ring-top-right {
+      width: 170px;
+      height: 170px;
+      top: -55px;
+      right: -55px;
+      border: 1.5px solid rgba(248, 223, 178, 0.16);
+    }
+
+    .corner-ring-bottom-left {
+      width: 190px;
+      height: 190px;
+      bottom: -65px;
+      left: -65px;
+      border: 1.5px solid rgba(248, 223, 178, 0.14);
+    }
+
+    .corner-ring-bottom-right {
+      width: 260px;
+      height: 260px;
+      bottom: -95px;
+      right: -95px;
+      border: 1.5px solid rgba(186, 214, 250, 0.2);
+      box-shadow: inset 0 0 48px rgba(142, 197, 255, 0.09);
+    }
+
+    .glass-card {
+      background: rgba(16, 40, 84, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(206, 226, 250, 0.24);
+      box-shadow: 0 12px 28px rgba(4, 11, 28, 0.34);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(142, 197, 255, 0.72);
+      background: rgba(24, 58, 118, 0.6);
+      box-shadow: 0 18px 34px rgba(4, 11, 28, 0.48);
+    }
+
+    .locked-card {
+      opacity: 0.65;
+      border-style: dashed;
+      border-color: rgba(206, 226, 250, 0.2);
+    }
+
+    .locked-card:hover {
+      border-color: rgba(206, 226, 250, 0.32);
+      background: rgba(16, 40, 84, 0.46);
+      box-shadow: 0 12px 28px rgba(4, 11, 28, 0.34);
+    }
+
+    .jan-hero-card {
+      background: linear-gradient(135deg, rgba(24, 58, 118, 0.72), rgba(14, 37, 78, 0.68));
+      border: 1.5px solid rgba(142, 197, 255, 0.62);
+      box-shadow: 0 16px 36px rgba(4, 11, 28, 0.46), 0 0 28px rgba(142, 197, 255, 0.18);
+    }
+
+    .jan-hero-card:hover {
+      border-color: rgba(248, 223, 178, 0.85);
+      box-shadow: 0 20px 42px rgba(4, 11, 28, 0.56), 0 0 34px rgba(142, 197, 255, 0.25);
+    }
+
+    .hero-frame {
+      position: relative;
+      padding: 0.4rem;
+      border-radius: 1.9rem;
+      background: linear-gradient(135deg, rgba(142, 197, 255, 0.34), rgba(168, 206, 250, 0.14));
+      border: 1px solid rgba(206, 226, 250, 0.22);
+    }
+
+    .today-card {
+      border-color: rgba(248, 223, 178, 0.68) !important;
+      box-shadow: 0 14px 30px rgba(4, 11, 28, 0.42), 0 0 18px rgba(248, 223, 178, 0.14);
+    }
+
+    .glass-panel {
+      background: rgba(13, 33, 70, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(206, 226, 250, 0.24);
+    }
+
+    .title-glow {
+      color: #f8fbff;
+      text-shadow: 0 0 24px rgba(168, 206, 250, 0.42), 0 4px 16px rgba(4, 10, 26, 0.65);
+    }
+
+    #januaryView {
+      background: linear-gradient(to bottom, rgba(8, 20, 47, 0.95), rgba(18, 46, 96, 0.95), rgba(36, 77, 136, 0.95));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(4, 10, 24, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .letter {
+      width: 100%;
+      max-width: 34rem;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 1.5rem;
+      background: linear-gradient(160deg, rgba(18, 46, 96, 0.96), rgba(10, 25, 56, 0.98));
+      border: 1px solid rgba(206, 226, 250, 0.34);
+      box-shadow: 0 24px 60px rgba(3, 8, 20, 0.75);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+
+    .modal.show .letter {
+      transform: translateY(0) scale(1);
+    }
+
+    .zigzag-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .photo-card-flush {
+      display: inline-flex;
+      flex-direction: column;
+      width: fit-content;
+      max-width: min(74%, 19.5rem);
+      padding: 0;
+      overflow: visible;
+      border-radius: 1rem;
+    }
+
+    .zigzag-item-0 {
+      align-self: flex-start;
+      margin-left: 13%;
+    }
+
+    .zigzag-item-1 {
+      align-self: flex-end;
+      margin-right: 13%;
+    }
+
+    .zigzag-item-2 {
+      align-self: flex-start;
+      margin-left: 14%;
+    }
+
+    .zigzag-item-3 {
+      align-self: flex-end;
+      margin-right: 14%;
+      transform: rotate(-90deg);
+      transform-origin: center center;
+      margin-top: 0;
+      margin-bottom: 0.25rem;
+    }
+
+    .zigzag-item-3:hover {
+      transform: rotate(-90deg);
+    }
+
+    .photo-img-fit {
+      display: block;
+      max-width: 100%;
+      max-height: 215px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .photo-card-flush {
+        max-width: min(64%, 22rem);
+      }
+
+      .photo-img-fit {
+        max-height: 255px;
+      }
+    }
+
+    .photo-straight-0 { transform: none; }
+    .photo-straight-1 { transform: none; }
+    .photo-straight-2 { transform: none; }
+    .photo-straight-3 { transform: none; }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-[#8ec5ff]/30 selection:text-white">
+  <div class="corner-ring corner-ring-top-left" aria-hidden="true"></div>
+  <div class="corner-ring corner-ring-top-right" aria-hidden="true"></div>
+  <div class="corner-ring corner-ring-bottom-left" aria-hidden="true"></div>
+  <div class="corner-ring corner-ring-bottom-right" aria-hidden="true"></div>
+
+  <div id="toastArea" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <main id="calendarView" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+    <div class="space-y-7">
+      <header class="text-center space-y-2.5 pt-1">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#132f62]/70 border border-[#bad6fa]/25 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#d8e8fc]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#8ec5ff]"></span>
+          <span>Desember 2026 — Januari 2027</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#f8dfb2]"></span>
+        </div>
+        <h1 class="title-glow text-3xl sm:text-5xl font-bold tracking-tight">
+          Our Little Days
+        </h1>
+        <div class="w-24 h-0.5 mx-auto rounded-full bg-gradient-to-r from-transparent via-[#8ec5ff]/75 to-transparent"></div>
+      </header>
+
+      <section aria-label="Tanggal Spesial 1 Januari 2027" class="hero-frame">
+        <button
+          type="button"
+          id="janHeroCard"
+          class="jan-hero-card w-full rounded-3xl px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f8dfb2]/70"
+        >
+          <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+            <div id="janStickerSlot" class="shrink-0"></div>
+            <div class="min-w-0">
+              <div class="text-2xl sm:text-3xl font-bold tracking-wide text-white truncate">
+                01 Januari 2027
+              </div>
+              <div id="janHeroSubtitle" class="text-xs sm:text-sm text-[#dce9fb]/85 mt-1">
+                Halaman Spesial Tahun Baru • Terkunci Tanggal &amp; PIN
+              </div>
+            </div>
+          </div>
+          <div class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#8ec5ff]/18 border border-[#8ec5ff]/45 flex items-center justify-center text-[#8ec5ff]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+        </button>
+      </section>
+
+      <section aria-label="Kalender 25 Desember sampai 31 Desember 2026">
+        <div id="decemberGrid" class="grid grid-cols-3 gap-3 sm:gap-5"></div>
+      </section>
+
+      <footer class="pt-10 flex justify-center">
+        <button
+          type="button"
+          id="openResetModalBtn"
+          class="text-xs text-[#b8d0f2]/45 hover:text-[#dce9fb]/80 underline underline-offset-4 transition cursor-pointer py-2 px-3"
+        >
+          Reset Default
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <section
+    id="januaryView"
+    aria-label="Halaman 1 Januari 2027"
+    class="fixed inset-0 z-30 hidden overflow-y-auto backdrop-blur-md"
+  >
+    <canvas id="fireworksCanvas"></canvas>
+
+    <audio id="bgAudio" src="Download%20(8).mp3" preload="auto" loop class="hidden"></audio>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-20 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          type="button"
+          id="backToCalendarBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-[#102956]/85 hover:bg-[#193b78]/90 text-[#f4f7fc] border border-[#bad6fa]/30 transition cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Kembali ke Kalender</span>
+        </button>
+      </div>
+
+      <div
+        id="audioFallbackBox"
+        class="hidden glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+      >
+        <span id="audioFallbackStatus" class="text-xs sm:text-sm text-[#dce9fb]">
+          Lagu menunggu interaksi atau file audio lokal.
+        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="playSongNowBtn"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#f8dfb2] hover:bg-[#fce8c5] text-[#102447] transition cursor-pointer"
+          >
+            Putar Lagu Sekarang
+          </button>
+          <label class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#183870] hover:bg-[#224b94] text-[#f4f7fc] border border-[#bad6fa]/30 cursor-pointer transition">
+            Pilih File MP3
+            <input id="localAudioInput" type="file" accept="audio/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <section aria-label="Galeri Foto 1 Januari 2027">
+        <div id="janPhotoGallery" class="zigzag-gallery"></div>
+      </section>
+
+      <article class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#bad6fa]/20 pb-3">
+          <h2 id="janHeadingTitle" class="text-2xl sm:text-4xl font-bold text-white">
+            01 Januari 2027
+          </h2>
+          <span class="text-xs sm:text-sm px-3 py-1 rounded-full bg-[#8ec5ff]/15 text-[#8ec5ff] border border-[#8ec5ff]/35">
+            Awal Tahun Baru
+          </span>
+        </div>
+
+        <div id="janMessageDisplay" class="text-sm sm:text-base leading-relaxed text-[#eef5ff] whitespace-pre-line"></div>
+      </article>
+    </div>
+  </section>
+
+  <div id="dailyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dailyModalTitle">
+    <div class="letter p-6 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#bad6fa]/20 pb-3.5">
+        <div class="flex items-center gap-3">
+          <div id="dailyModalSticker"></div>
+          <div>
+            <h2 id="dailyModalTitle" class="text-xl sm:text-2xl font-bold text-white"></h2>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="closeDailyModalBtn"
+          aria-label="Tutup modal"
+          class="w-9 h-9 rounded-full bg-[#183568]/80 hover:bg-[#23498a] text-[#dce9fb] flex items-center justify-center text-lg leading-none border border-[#bad6fa]/25 cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+
+      <div id="dailyMessageView" class="space-y-4">
+        <p id="dailyMessageText" class="text-sm sm:text-base leading-relaxed text-[#f2f7ff] whitespace-pre-line"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="pinModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="letter max-w-md p-6 sm:p-7 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-[#bad6fa]/20 pb-3">
+        <div>
+          <h2 id="pinModalTitle" class="text-xl sm:text-2xl font-bold text-white">Kunci PIN 1 Januari 2027</h2>
+          <p class="text-xs sm:text-sm text-[#c5daf7] mt-0.5">Masukkan PIN angka untuk membuka halaman spesial.</p>
+        </div>
+        <button
+          type="button"
+          id="closePinModalBtn"
+          aria-label="Tutup modal PIN"
+          class="w-9 h-9 rounded-full bg-[#183568]/80 hover:bg-[#23498a] text-[#dce9fb] flex items-center justify-center text-lg leading-none border border-[#bad6fa]/25 cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+
+      <form id="pinForm" class="space-y-4">
+        <div>
+          <label for="pinInput" class="block text-xs sm:text-sm font-semibold text-[#f8dfb2] mb-1.5">
+            PIN Angka
+          </label>
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off"
+            placeholder="Masukkan PIN"
+            class="w-full rounded-2xl bg-[#091938]/90 border border-[#bad6fa]/35 focus:border-[#f8dfb2] focus:outline-none px-4 py-3 text-center text-lg tracking-[0.35em] text-white font-bold"
+          />
+          <p id="pinErrorText" class="hidden text-xs text-[#8ec5ff] mt-2">
+            PIN salah atau harus berupa angka. Silakan coba lagi.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-4 rounded-2xl text-sm font-bold bg-[#8ec5ff] hover:bg-[#afd6ff] text-[#102447] shadow-sm transition cursor-pointer"
+        >
+          Buka Halaman 1 Januari 2027
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="lightboxModal" class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div class="letter max-w-2xl p-0 space-y-0 overflow-hidden">
+      <div class="flex items-center justify-between px-3 py-2 bg-[#0b1f46]/90">
+        <span class="text-xs uppercase tracking-widest text-[#c5daf7]">Galeri 1 Januari 2027</span>
+        <button
+          type="button"
+          id="closeLightboxBtn"
+          aria-label="Tutup pratinjau foto"
+          class="w-8 h-8 rounded-full bg-[#183568]/85 hover:bg-[#23498a] text-white flex items-center justify-center text-lg leading-none border border-[#bad6fa]/25 cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+      <div id="lightboxContent" class="w-full bg-[#081530] flex items-center justify-center p-4"></div>
+    </div>
+  </div>
+
+  <div id="resetModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="letter max-w-md p-6 space-y-4">
+      <h2 id="resetModalTitle" class="text-xl font-bold text-white">Reset ke Pengaturan Default?</h2>
+      <p class="text-sm text-[#dce9fb] leading-relaxed">
+        Semua pesan harian, pesan 1 Januari 2027, foto galeri, dan PIN akan dikembalikan ke nilai awal.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          id="cancelResetBtn"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#183568]/80 hover:bg-[#214585]/80 text-[#dce9fb] border border-[#bad6fa]/25 transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirmResetBtn"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#8ec5ff] hover:bg-[#afd6ff] text-[#102447] transition cursor-pointer"
+        >
+          Ya, Reset Default
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'our_little_days_2026_2027_v19';
+    const DEFAULT_PIN = '08102011';
+    const DEFAULT_SONG_SRC = 'Download%20(8).mp3';
+    const JANUARY_UNLOCK_KEY = '2027-01-01';
+
+    const DECEMBER_DAYS = [
+      {
+        key: '2026-12-25',
+        dateLabel: '25 Des',
+        fullTitle: '25 Desember 2026',
+        defaultMessage: 'h-7 ni,kembali lagi besokk🤍'
+      },
+      {
+        key: '2026-12-26',
+        dateLabel: '26 Des',
+        fullTitle: '26 Desember 2026',
+        defaultMessage: 'h-6 ni,kembali lagi besokk🤍'
+      },
+      {
+        key: '2026-12-27',
+        dateLabel: '27 Des',
+        fullTitle: '27 Desember 2026',
+        defaultMessage: 'h-5 ni,kembali lagi besokk🤍'
+      },
+      {
+        key: '2026-12-28',
+        dateLabel: '28 Des',
+        fullTitle: '28 Desember 2026',
+        defaultMessage: 'h-4 ni,kembali lagi besokk🤍'
+      },
+      {
+        key: '2026-12-29',
+        dateLabel: '29 Des',
+        fullTitle: '29 Desember 2026',
+        defaultMessage: 'h-3 ni,kembali lagi besokk🤍'
+      },
+      {
+        key: '2026-12-30',
+        dateLabel: '30 Des',
+        fullTitle: '30 Desember 2026',
+        defaultMessage: 'h-2 ni,kembali lagi besokk🤍'
+      },
+      {
+        key: '2026-12-31',
+        dateLabel: '31 Des',
+        fullTitle: '31 Desember 2026',
+        defaultMessage: 'h-1 ni,kembalii lagi besokk🤍'
+      }
+    ];
+
+    const DEFAULT_JAN_MESSAGE =
+      'HAIIIII👋.\n\nAku bawa ke 2027 yaaa🤍\nsemogaa di 2027 banyak membawa perubahh di dirimuuu dann banyakk membawa kabarr bahagiaaa...dann kitaa selaluu punyaa caraa untukk teruss bersamaa🤍,maaf jikaa di 2026 akuu banyak salah nyaa semogaa di tahun ini kita dapat merubah menjadi yang lebih baik dari yang kemarin...akuu bakall sama mu teruss kokk dan aku ga akan pernah bosann samaa muu...kalauu dirimuu udahh bosann samaa aku bilang yaa karenaa ga enak jugaa kalau di pendam...makasihh udah bertahan sama akuu walaupun tah apa hubungan kita ni wkwkkwkwk...kalau di rimu udah jumpa yang lebih dari aku bilang yaaa...akuu mauu bilangg mkasihhh ajaa karenaa aku pun gatauu haruss bilangg apaa lagii...jangann maless maless yaaa,akuu di sini kokk yang bakal support dirimuu...jangann pernah merasa sendiri ada aku disinii...okeyyy mungkinn ini ajaa yang mauuu aku bilangg.\n\n TETAPP JADI ORANG YANG AKU KENAL YAAA🤍\nLOVE YOUU CANTIKKK🤍🤍 ';
+
+    function getLocalTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function isDayUnlocked(dayKey) {
+      return getLocalTodayKey() >= dayKey;
+    }
+
+    function isJanuaryUnlocked() {
+      return isDayUnlocked(JANUARY_UNLOCK_KEY);
+    }
+
+    function normalizePhotoSrc(rawSrc) {
+      if (typeof rawSrc !== 'string') return '';
+      const trimmed = rawSrc.trim();
+      if (!trimmed) return '';
+      if (
+        trimmed.startsWith('data:') ||
+        trimmed.startsWith('blob:') ||
+        trimmed.startsWith('http://') ||
+        trimmed.startsWith('https://')
+      ) {
+        return trimmed;
+      }
+      return encodeURI(trimmed);
+    }
+
+    function createDefaultPhotos() {
+      return [
+        { id: 0, src: 'foto1.jpg.jpeg', presetIndex: 0 },
+        { id: 1, src: 'foto2.jpg.jpeg', presetIndex: 1 },
+        { id: 2, src: 'foto3.jpg.jpeg', presetIndex: 2 },
+        { id: 3, src: 'foto4.jpg.jpeg', presetIndex: 3 }
+      ];
+    }
+
+    function createDefaultState() {
+      const messages = {};
+      DECEMBER_DAYS.forEach((d) => {
+        messages[d.key] = d.defaultMessage;
+      });
+      return {
+        pin: DEFAULT_PIN,
+        messages,
+        janMessage: DEFAULT_JAN_MESSAGE,
+        photos: createDefaultPhotos()
+      };
+    }
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const mergedMessages = { ...fallback.messages };
+        if (parsed && typeof parsed.messages === 'object' && parsed.messages !== null) {
+          DECEMBER_DAYS.forEach((d) => {
+            if (typeof parsed.messages[d.key] === 'string') {
+              mergedMessages[d.key] = parsed.messages[d.key];
+            }
+          });
+        }
+        const mergedPhotos = createDefaultPhotos().map((slot, idx) => {
+          const item = Array.isArray(parsed?.photos) ? parsed.photos[idx] : null;
+          const chosenSrc = typeof item?.src === 'string' && item.src.trim() !== '' ? item.src : slot.src;
+          return {
+            id: idx,
+            src: chosenSrc,
+            presetIndex: idx
+          };
+        });
+        const cleanPin =
+          typeof parsed?.pin === 'string' && /^\d+$/.test(parsed.pin)
+            ? parsed.pin
+            : DEFAULT_PIN;
+
+        return {
+          pin: cleanPin,
+          messages: mergedMessages,
+          janMessage:
+            typeof parsed?.janMessage === 'string' && parsed.janMessage.trim() !== ''
+              ? parsed.janMessage
+              : DEFAULT_JAN_MESSAGE,
+          photos: mergedPhotos
+        };
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    let appState = loadState();
+    let activeDailyKey = null;
+    let isJanuaryOpen = false;
+    let audioObjectUrl = null;
+    let fireworksAnimId = null;
+
+    function showToast(msg, isError = false) {
+      const area = document.getElementById('toastArea');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-lg border transition-all duration-200 ${
+        isError
+          ? 'bg-[#13294e]/95 text-[#9cc8ff] border-[#8ec5ff]/50'
+          : 'bg-[#0f2957]/95 text-[#f8dfb2] border-[#f8dfb2]/45'
+      }`;
+      el.textContent = msg;
+      area.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function createCalendarStickerSvg(badgeText, sizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
+      const dayMatch = String(badgeText).match(/\d+/);
+      const displayNum = dayMatch ? dayMatch[0] : '01';
+      return `
+        <svg viewBox="0 0 120 120" class="${sizeClass} shrink-0 select-none overflow-visible" role="img" aria-hidden="true">
+          <rect x="14" y="18" width="76" height="84" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+          <circle cx="30" cy="96" r="22" fill="#ffffff" stroke="#ffffff" stroke-width="8" />
+          <ellipse cx="86" cy="40" rx="28" ry="20" fill="#ffffff" stroke="#ffffff" stroke-width="9" />
+
+          <rect x="30" y="6" width="8" height="22" rx="4" fill="#e2e3e6" stroke="#7c7e84" stroke-width="3.5" />
+          <rect x="48" y="6" width="8" height="22" rx="4" fill="#e2e3e6" stroke="#7c7e84" stroke-width="3.5" />
+          <rect x="66" y="6" width="8" height="22" rx="4" fill="#e2e3e6" stroke="#7c7e84" stroke-width="3.5" />
+
+          <rect x="14" y="18" width="76" height="84" rx="18" fill="#e2e3e6" stroke="#7c7e84" stroke-width="4" />
+          <path d="M16 36 Q16 20 32 20 L72 20 Q88 20 88 36 L88 42 L16 42 Z" fill="#8ec5ff" stroke="#7c7e84" stroke-width="3.5" />
+
+          <text
+            x="50"
+            y="81"
+            text-anchor="middle"
+            font-family="Georgia, serif"
+            font-weight="700"
+            font-size="38"
+            fill="#69aef9"
+            stroke="#ffffff"
+            stroke-width="6"
+            paint-order="stroke fill"
+          >${escapeHtml(displayNum)}</text>
+          <text
+            x="50"
+            y="81"
+            text-anchor="middle"
+            font-family="Georgia, serif"
+            font-weight="700"
+            font-size="38"
+            fill="#69aef9"
+            stroke="#7c7e84"
+            stroke-width="2.4"
+            paint-order="stroke fill"
+          >${escapeHtml(displayNum)}</text>
+
+          <g transform="translate(60, 20)">
+            <path
+              d="M8 28 C8 15 18 8 28 11 C32 5 44 6 47 14 C54 15 58 21 56 28 Z"
+              fill="#cce2ec"
+              stroke="#7c7e84"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <circle cx="19" cy="24" r="3.4" fill="#8ec5ff" />
+            <circle cx="45" cy="24" r="3.4" fill="#8ec5ff" />
+            <path d="M24 19 Q26.5 16.5 29 19" fill="none" stroke="#7c7e84" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M35 19 Q37.5 16.5 40 19" fill="none" stroke="#7c7e84" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M28 24 Q32 28 36 24" fill="none" stroke="#7c7e84" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <g transform="translate(8, 74)">
+            <path
+              d="M22 3 L27.2 13.8 L39 15.5 L30.5 23.8 L32.5 35.6 L22 30 L11.5 35.6 L13.5 23.8 L5 15.5 L16.8 13.8 Z"
+              fill="#f8dfb2"
+              stroke="#7c7e84"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <path d="M15.5 19.5 Q17.5 17.5 19.5 19.5" fill="none" stroke="#7c7e84" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M24.5 19.5 Q26.5 17.5 28.5 19.5" fill="none" stroke="#7c7e84" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M18.8 24 Q22 27.2 25.2 24" fill="none" stroke="#7c7e84" stroke-width="2.1" stroke-linecap="round" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderCalendar() {
+      document.getElementById('janStickerSlot').innerHTML = createCalendarStickerSvg(
+        '01 Jan',
+        'w-16 h-16 sm:w-20 sm:h-20'
+      );
+
+      const janUnlocked = isJanuaryUnlocked();
+      const janCard = document.getElementById('janHeroCard');
+      const janSubtitle = document.getElementById('janHeroSubtitle');
+      if (janCard) {
+        janCard.setAttribute('aria-disabled', String(!janUnlocked));
+        janCard.classList.toggle('locked-card', !janUnlocked);
+      }
+      if (janSubtitle) {
+        janSubtitle.textContent = janUnlocked
+          ? 'Halaman Spesial Tahun Baru • Terbuka (Terkunci PIN)'
+          : 'Halaman Spesial Tahun Baru • Terkunci hingga 01 Januari 2027';
+      }
+
+      const todayKey = getLocalTodayKey();
+      const grid = document.getElementById('decemberGrid');
+      grid.innerHTML = '';
+
+      DECEMBER_DAYS.forEach((day) => {
+        const unlocked = isDayUnlocked(day.key);
+        const card = document.createElement('button');
+        const isToday = day.key === todayKey;
+        card.type = 'button';
+        card.setAttribute('aria-disabled', String(!unlocked));
+        card.className = `glass-card ${isToday ? 'today-card' : ''} ${!unlocked ? 'locked-card' : ''} rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8ec5ff]`;
+        card.innerHTML = `
+          ${createCalendarStickerSvg(day.dateLabel, 'w-16 h-16 sm:w-20 sm:h-20')}
+          <span class="text-base sm:text-xl font-bold tracking-wide text-white">${escapeHtml(day.dateLabel)}</span>
+          <span class="text-[11px] sm:text-xs ${unlocked ? 'text-[#8ec5ff]' : 'text-[#dce9fb]/70'}">
+            ${unlocked ? (isToday ? 'Terbuka • Hari Ini' : 'Terbuka') : 'Terkunci'}
+          </span>
+        `;
+        card.addEventListener('click', () => {
+          if (!isDayUnlocked(day.key)) {
+            showToast(`Tanggal ${day.fullTitle} masih terkunci.`, true);
+            return;
+          }
+          openDailyModal(day.key);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function setModalVisible(modalId, show) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      if (show) {
+        modal.classList.add('show');
+      } else {
+        modal.classList.remove('show');
+      }
+    }
+
+    function openDailyModal(dayKey) {
+      if (!isDayUnlocked(dayKey)) return;
+      const dayObj = DECEMBER_DAYS.find((d) => d.key === dayKey);
+      if (!dayObj) return;
+      activeDailyKey = dayKey;
+
+      document.getElementById('dailyModalSticker').innerHTML = createCalendarStickerSvg(
+        dayObj.dateLabel,
+        'w-12 h-12 sm:w-14 sm:h-14'
+      );
+      document.getElementById('dailyModalTitle').textContent = dayObj.fullTitle;
+      document.getElementById('dailyMessageText').textContent =
+        appState.messages[dayKey] ?? dayObj.defaultMessage;
+
+      document.getElementById('dailyMessageView').classList.remove('hidden');
+      setModalVisible('dailyModal', true);
+    }
+
+    function closeDailyModal() {
+      setModalVisible('dailyModal', false);
+      activeDailyKey = null;
+    }
+
+    function openPinModal() {
+      if (!isJanuaryUnlocked()) {
+        showToast('Tanggal 01 Januari 2027 masih terkunci.', true);
+        return;
+      }
+      const input = document.getElementById('pinInput');
+      const err = document.getElementById('pinErrorText');
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      setModalVisible('pinModal', true);
+      setTimeout(() => input && input.focus(), 60);
+    }
+
+    function closePinModal() {
+      setModalVisible('pinModal', false);
+    }
+
+    function renderPresetSvg(presetIndex) {
+      const palettes = [
+        { bg1: '#183c7a', bg2: '#0c2047', accent: '#8ec5ff', moon: '#f8dfb2', label: 'Momen 01' },
+        { bg1: '#1d4588', bg2: '#0e254f', accent: '#f8dfb2', moon: '#cce2ec', label: 'Momen 02' },
+        { bg1: '#163770', bg2: '#091a3b', accent: '#cce2ec', moon: '#8ec5ff', label: 'Momen 03' },
+        { bg1: '#1f498f', bg2: '#0d2249', accent: '#8ec5ff', moon: '#f8dfb2', label: 'Momen 04' }
+      ];
+      const p = palettes[presetIndex % palettes.length];
+      return `
+        <div class="px-5 py-6 flex flex-col items-center justify-center text-center relative overflow-hidden" style="background: linear-gradient(135deg, ${p.bg1}, ${p.bg2});">
+          <svg viewBox="0 0 180 110" class="w-28 h-20 mb-2" aria-hidden="true">
+            <circle cx="132" cy="34" r="16" fill="${p.moon}" opacity="0.9" />
+            <path d="M22 86 Q56 46 92 78 T160 66" fill="none" stroke="${p.accent}" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+            <circle cx="46" cy="34" r="3" fill="#ffffff" opacity="0.75" />
+            <circle cx="88" cy="24" r="2.2" fill="#f8dfb2" opacity="0.85" />
+          </svg>
+          <span class="text-xs uppercase tracking-[0.2em] text-[#dce9fb]/80">${p.label} • 01 Jan 2027</span>
+        </div>
+      `;
+    }
+
+    function renderJanuaryGallery() {
+      const container = document.getElementById('janPhotoGallery');
+      if (!container) return;
+      container.innerHTML = '';
+
+      appState.photos.forEach((photo, idx) => {
+        const card = document.createElement('div');
+        card.className = `glass-card photo-card-flush zigzag-item-${idx}`;
+        const resolvedSrc = normalizePhotoSrc(photo.src);
+
+        const mediaHtml = resolvedSrc
+          ? `<button type="button" data-preview-index="${idx}" class="block w-fit max-w-full bg-transparent cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#8ec5ff]">
+               <img src="${escapeHtml(resolvedSrc)}" alt="Foto 1 Januari 2027 #${idx + 1}" class="photo-img-fit photo-straight-${idx}" onerror="this.parentElement.outerHTML=renderPresetSvg(${idx})" />
+             </button>`
+          : `<div data-preview-index="${idx}" class="cursor-pointer">${renderPresetSvg(photo.presetIndex ?? idx)}</div>`;
+
+        card.innerHTML = mediaHtml;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-preview-index]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = Number(el.getAttribute('data-preview-index'));
+          openLightbox(idx);
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      const photo = appState.photos[index];
+      const box = document.getElementById('lightboxContent');
+      if (!photo || !box) return;
+
+      const resolvedSrc = normalizePhotoSrc(photo.src);
+      if (resolvedSrc) {
+        box.innerHTML = `<img src="${escapeHtml(resolvedSrc)}" alt="Pratinjau Foto #${index + 1}" class="max-w-full max-h-[72vh] w-auto h-auto object-contain block photo-straight-${index}" onerror="this.outerHTML=renderPresetSvg(${index})" />`;
+      } else {
+        box.innerHTML = `<div class="w-full">${renderPresetSvg(photo.presetIndex ?? index)}</div>`;
+      }
+      setModalVisible('lightboxModal', true);
+    }
+
+    function closeLightbox() {
+      setModalVisible('lightboxModal', false);
+    }
+
+    function updateAudioStatus(message, showBox = true) {
+      const box = document.getElementById('audioFallbackBox');
+      const status = document.getElementById('audioFallbackStatus');
+      if (status) status.textContent = message;
+      if (box) box.classList.toggle('hidden', !showBox);
+    }
+
+    async function tryPlayJanuaryAudio() {
+      const audio = document.getElementById('bgAudio');
+      if (!audio) return;
+      if (!audio.src) {
+        audio.src = audioObjectUrl || DEFAULT_SONG_SRC;
+      }
+      try {
+        await audio.play();
+        updateAudioStatus('Lagu sedang diputar.', false);
+      } catch (err) {
+        updateAudioStatus(
+          'Pemutaran otomatis diblokir atau file "Download (8).mp3" belum ditemukan di folder yang sama.',
+          true
+        );
+      }
+    }
+
+    function stopJanuaryAudio() {
+      const audio = document.getElementById('bgAudio');
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+    function startFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      stopFireworks();
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const colors = ['#8ec5ff', '#f8dfb2', '#cce2ec', '#ffffff'];
+      const particles = [];
+
+      function spawnBurst(x, y) {
+        const count = 28;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 1.4 + Math.random() * 3.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.014,
+            radius: 1.8 + Math.random() * 2.2,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      spawnBurst(canvas.width * 0.28, canvas.height * 0.28);
+      spawnBurst(canvas.width * 0.72, canvas.height * 0.24);
+
+      let frameCounter = 0;
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        frameCounter++;
+        if (frameCounter % 55 === 0 && particles.length < 220) {
+          spawnBurst(
+            canvas.width * (0.18 + Math.random() * 0.64),
+            canvas.height * (0.15 + Math.random() * 0.35)
+          );
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.03;
+          p.vx *= 0.99;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        fireworksAnimId = requestAnimationFrame(loop);
+      }
+
+      canvas._resizeHandler = resizeCanvas;
+      fireworksAnimId = requestAnimationFrame(loop);
+    }
+
+    function stopFireworks() {
+      if (fireworksAnimId) {
+        cancelAnimationFrame(fireworksAnimId);
+        fireworksAnimId = null;
+      }
+      const canvas = document.getElementById('fireworksCanvas');
+      if (canvas) {
+        if (canvas._resizeHandler) {
+          window.removeEventListener('resize', canvas._resizeHandler);
+          delete canvas._resizeHandler;
+        }
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function openJanuaryView() {
+      if (!isJanuaryUnlocked()) return;
+      isJanuaryOpen = true;
+      document.getElementById('calendarView').classList.add('hidden');
+      document.getElementById('januaryView').classList.remove('hidden');
+      document.getElementById('janMessageDisplay').textContent = appState.janMessage;
+      renderJanuaryGallery();
+      startFireworks();
+      tryPlayJanuaryAudio();
+    }
+
+    function closeJanuaryView() {
+      isJanuaryOpen = false;
+      stopFireworks();
+      stopJanuaryAudio();
+      document.getElementById('januaryView').classList.add('hidden');
+      document.getElementById('calendarView').classList.remove('hidden');
+    }
+
+    function bindEvents() {
+      document.getElementById('janHeroCard')?.addEventListener('click', openPinModal);
+      document.getElementById('closePinModalBtn')?.addEventListener('click', closePinModal);
+
+      document.getElementById('pinForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('pinInput');
+        const err = document.getElementById('pinErrorText');
+        const val = (input?.value || '').trim();
+
+        if (!isJanuaryUnlocked()) {
+          closePinModal();
+          showToast('Tanggal 01 Januari 2027 masih terkunci.', true);
+          return;
+        }
+
+        if (!/^\d+$/.test(val) || val !== appState.pin) {
+          if (err) err.classList.remove('hidden');
+          return;
+        }
+
+        if (err) err.classList.add('hidden');
+        closePinModal();
+        openJanuaryView();
+      });
+
+      document.getElementById('closeDailyModalBtn')?.addEventListener('click', closeDailyModal);
+      document.getElementById('backToCalendarBtn')?.addEventListener('click', closeJanuaryView);
+
+      document.getElementById('playSongNowBtn')?.addEventListener('click', tryPlayJanuaryAudio);
+
+      document.getElementById('localAudioInput')?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (audioObjectUrl) {
+          URL.revokeObjectURL(audioObjectUrl);
+        }
+        audioObjectUrl = URL.createObjectURL(file);
+        const audio = document.getElementById('bgAudio');
+        if (audio) {
+          audio.src = audioObjectUrl;
+          tryPlayJanuaryAudio();
+        }
+      });
+
+      document.getElementById('closeLightboxBtn')?.addEventListener('click', closeLightbox);
+
+      document.getElementById('openResetModalBtn')?.addEventListener('click', () => {
+        setModalVisible('resetModal', true);
+      });
+      document.getElementById('cancelResetBtn')?.addEventListener('click', () => {
+        setModalVisible('resetModal', false);
+      });
+      document.getElementById('confirmResetBtn')?.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = createDefaultState();
+        renderCalendar();
+        if (isJanuaryOpen) {
+          document.getElementById('janMessageDisplay').textContent = appState.janMessage;
+          renderJanuaryGallery();
+        }
+        setModalVisible('resetModal', false);
+        showToast('Pengaturan dikembalikan ke default.');
+      });
+
+      ['dailyModal', 'pinModal', 'lightboxModal', 'resetModal'].forEach((id) => {
+        const modal = document.getElementById(id);
+        modal?.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            setModalVisible(id, false);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setModalVisible('dailyModal', false);
+          setModalVisible('pinModal', false);
+          setModalVisible('lightboxModal', false);
+          setModalVisible('resetModal', false);
+        }
+      });
+    }
+
+    renderCalendar();
+    bindEvents();
+  </script>
+</body>
+</html>
